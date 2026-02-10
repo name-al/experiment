@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Alat Enkripsi Sederhana</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        textarea { width: 100%; height: 100px; margin-bottom: 10px; }
+        input { margin-bottom: 10px; padding: 5px; width: 200px; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Enkripsi & Dekripsi AES</h2>
+    
+    <label>Pesan / Teks:</label>
+    <textarea id="message" placeholder="Masukkan pesan di sini..."></textarea>
+    
+    <label>Kata Sandi (Key):</label><br>
+    <input type="text" id="key" placeholder="Kunci rahasia"><br>
+
+    <button onclick="prosesEnkripsi()">Enkripsi</button>
+    <button onclick="prosesDekripsi()" style="background:#28a745;">Dekripsi</button>
+
+    <h3>Hasil:</h3>
+    <textarea id="result" readonly></textarea>
+
+    <script>
+        function prosesEnkripsi() {
+            const pesan = document.getElementById('message').value;
+            const kunci = document.getElementById('key').value;
+            
+            if(!kunci) return alert("Masukkan kunci!");
+
+            // Melakukan Enkripsi AES
+            const terenkripsi = CryptoJS.AES.encrypt(pesan, kunci).toString();
+            document.getElementById('result').value = terenkripsi;
+        }
+
+        function prosesDekripsi() {
+            const pesanTerenkripsi = document.getElementById('message').value;
+            const kunci = document.getElementById('key').value;
+
+            if(!kunci) return alert("Masukkan kunci!");
+
+            try {
+                // Melakukan Dekripsi
+                const bytes = CryptoJS.AES.decrypt(pesanTerenkripsi, kunci);
+                const teksAsli = bytes.toString(CryptoJS.enc.Utf8);
+                
+                if(!teksAsli) throw new Error();
+                document.getElementById('result').value = teksAsli;
+            } catch (e) {
+                alert("Kunci salah atau format pesan tidak valid!");
+            }
+        }
+    </script>
+</body>
+</html>
